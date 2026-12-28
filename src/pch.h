@@ -3,6 +3,7 @@
 
 #include <SKSE/SKSE.h>
 
+#include <cstdint>
 #include <styyx-utils.h>
 
 using namespace StyyxUtil;
@@ -35,3 +36,35 @@ namespace logs = SKSE::log;
 #endif
 
 #define DLLEXPORT __declspec(dllexport)
+
+namespace NOOB
+{
+
+inline constexpr auto TOML_P_D = "Data/SKSE/Plugins/breaking-bows.toml";
+inline constexpr auto TOML_P_C = "Data/SKSE/Plugins/breaking-bows_custom.toml";
+
+inline constexpr auto SET_CON = "Settings";
+inline constexpr auto TOG_CON = "Toggles";
+
+inline constexpr auto SKYRIM            = "Skyrim.esm";
+inline constexpr RE::FormID FIREWOOD_ID = 0x6f993;
+inline constexpr auto BREAKWORD         = "BowBreakable";
+inline constexpr auto BREAKWORD_REQ     = "REQ_BowBreakable";
+
+namespace DEFAULTS
+{
+inline constexpr bool DEF_DESTROYBOW              = true;
+inline constexpr bool DEF_SPAWNWOOD               = true;
+inline constexpr bool DEF_ONLYPOERATTACK          = true;
+inline constexpr bool DEF_USEMASS                 = true;
+inline constexpr bool DEF_USEHEALTHPERCENT        = false;
+inline constexpr bool DEF_PREVENTWITHSKILL        = false;
+inline constexpr float DEF_MASSTHRESHOLD          = 2.0f;
+inline constexpr float DEF_HEALTHPERCENTTHRESHOLD = 25.0f;
+inline constexpr float DEF_WOODCHANCE             = 75.0f;
+inline constexpr int32_t DEF_SKILLLEVELTHRESHOLD  = 50;
+
+} // namespace DEFAULTS
+
+
+} // namespace NOOB

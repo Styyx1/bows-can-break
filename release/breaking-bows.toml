@@ -1,0 +1,12 @@
+[Settings]
+bDestroyBow = true
+bSpawnWood = true
+bOnlyUsePowerAttacks = true
+bUseActorMass = true
+bUseHealthPercentage = false
+bPreventWithSkill = false
+
+fMassThreshold = 2.0
+fHealthPercentThreshold = 25.0
+fWoodSpawnChance = 75.0
+iSkillLevelThreshold = 50
