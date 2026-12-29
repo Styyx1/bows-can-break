@@ -1,8 +1,11 @@
 #pragma once
+
+#define NOMINMAX
 #include <RE/Skyrim.h>
 
 #include <SKSE/SKSE.h>
 
+#include <REX/REX/TOML.h>
 #include <cstdint>
 #include <styyx-utils.h>
 
@@ -40,23 +43,25 @@ namespace logs = SKSE::log;
 namespace NOOB
 {
 
-inline constexpr auto TOML_P_D = "Data/SKSE/Plugins/breaking-bows.toml";
-inline constexpr auto TOML_P_C = "Data/SKSE/Plugins/breaking-bows_custom.toml";
+inline constexpr auto TOML_D  = "Data/SKSE/Plugins/breaking-bows.toml";
+inline constexpr auto TOML_C  = "Data/SKSE/Plugins/breaking-bows_custom.toml";
+inline constexpr auto DLLNAME = "breaking-bows";
 
 inline constexpr auto SET_CON = "Settings";
-inline constexpr auto TOG_CON = "Toggles";
 
 inline constexpr auto SKYRIM            = "Skyrim.esm";
 inline constexpr RE::FormID FIREWOOD_ID = 0x6f993;
 inline constexpr auto BREAKWORD         = "BowBreakable";
 inline constexpr auto BREAKWORD_REQ     = "REQ_BowBreakable";
 
+inline constexpr auto KID_DONE = "KID_KeywordDistributionDone";
+
 namespace DEFAULTS
 {
 inline constexpr bool DEF_DESTROYBOW              = true;
 inline constexpr bool DEF_SPAWNWOOD               = true;
-inline constexpr bool DEF_ONLYPOERATTACK          = true;
-inline constexpr bool DEF_USEMASS                 = true;
+inline constexpr bool DEF_ONLYPOERATTACK          = false;
+inline constexpr bool DEF_USEMASS                 = false;
 inline constexpr bool DEF_USEHEALTHPERCENT        = false;
 inline constexpr bool DEF_PREVENTWITHSKILL        = false;
 inline constexpr float DEF_MASSTHRESHOLD          = 2.0f;
